@@ -39,6 +39,19 @@
 			"groupName": "Frappe"
 		},
 		{
+			"description": "CI's Python follows Frappe's app template (3.14 for v16); semgrep crashes on 3.15",
+			"matchManagers": ["github-actions"],
+			"matchDepNames": ["python"],
+			"allowedVersions": "<3.15"
+		},
+		{
+			"description": "Frappe's app template pins prettier 2 and eslint 8 with an .eslintrc; eslint 9+ needs a flat config",
+			"matchManagers": ["pre-commit"],
+			"matchPackageNames": ["pre-commit/mirrors-prettier", "pre-commit/mirrors-eslint"],
+			"matchUpdateTypes": ["major"],
+			"enabled": false
+		},
+		{
 			"description": "Small Actions bumps join the other small updates; majors come together",
 			"matchManagers": ["github-actions"],
 			"matchUpdateTypes": ["major"],
