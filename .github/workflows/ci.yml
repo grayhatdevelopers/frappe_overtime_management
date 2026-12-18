@@ -42,8 +42,8 @@ jobs:
         if: needs.changes.outputs.code == 'true'
         env:
           # Renovate proposes new versions within v16 (renovate.json).
-          FRAPPE_IMAGE: frappe/erpnext:v16.62.0
-          HRMS_REF: v16.60.2
+          FRAPPE_IMAGE: frappe/erpnext:v16.63.0
+          HRMS_REF: v16.61.0
         run: tests/docker/run.sh
 
   linters:
